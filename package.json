@@ -1,0 +1,19 @@
+{
+  "name": "desktop-calendar",
+  "version": "0.1.0",
+  "description": "A beautiful desktop calendar shell with local events and future meeting sync integrations.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "calendar",
+    "desktop"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^42.2.0"
+  }
+}

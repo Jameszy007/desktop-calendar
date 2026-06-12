@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desktop Calendar</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="titlebar">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span>Desktop Calendar</span>
+        </div>
+        <div class="window-actions">
+          <button id="widgetModeButton" class="icon-button wide" type="button">小组件</button>
+          <button id="desktopModeButton" class="icon-button wide" type="button">全屏桌面</button>
+          <button id="minimizeButton" class="icon-button" type="button" aria-label="Minimize">-</button>
+          <button id="maximizeButton" class="icon-button" type="button" aria-label="Maximize">□</button>
+          <button id="closeButton" class="icon-button danger" type="button" aria-label="Close">×</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="calendar-panel" aria-label="Calendar">
+          <div class="calendar-toolbar">
+            <button id="previousMonth" class="ghost-button" type="button">‹</button>
+            <div>
+              <p id="todayLabel" class="eyebrow"></p>
+              <h1 id="monthTitle"></h1>
+            </div>
+            <button id="nextMonth" class="ghost-button" type="button">›</button>
+          </div>
+
+          <div class="weekdays" aria-hidden="true">
+            <span>周日</span>
+            <span>周一</span>
+            <span>周二</span>
+            <span>周三</span>
+            <span>周四</span>
+            <span>周五</span>
+            <span>周六</span>
+          </div>
+
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </section>
+
+        <aside class="side-panel">
+          <section class="event-composer">
+            <h2>添加事件</h2>
+            <form id="eventForm">
+              <label>
+                标题
+                <input id="eventTitle" name="title" type="text" placeholder="例如：项目会议" required />
+              </label>
+              <div class="form-row">
+                <label>
+                  日期
+                  <input id="eventDate" name="date" type="date" required />
+                </label>
+                <label>
+                  时间
+                  <input id="eventTime" name="time" type="time" value="09:00" required />
+                </label>
+              </div>
+              <label>
+                类型
+                <select id="eventSource" name="source">
+                  <option value="local">本地</option>
+                  <option value="teams">Teams</option>
+                  <option value="google">Google Meet</option>
+                  <option value="outlook">Outlook</option>
+                </select>
+              </label>
+              <button class="primary-button" type="submit">添加到日历</button>
+            </form>
+          </section>
+
+          <section class="agenda-panel">
+            <div class="section-heading">
+              <h2>当天节日与安排</h2>
+              <button id="clearEvents" class="text-button" type="button">清空安排</button>
+            </div>
+            <div id="agendaList" class="agenda-list"></div>
+          </section>
+
+          <section class="sync-panel">
+            <h2>会议同步</h2>
+            <div class="sync-provider">
+              <span class="provider-dot teams"></span>
+              <div>
+                <strong>Microsoft Teams / Outlook</strong>
+                <p>下一步接 Microsoft Graph Calendar API</p>
+              </div>
+            </div>
+            <div class="sync-provider">
+              <span class="provider-dot google"></span>
+              <div>
+                <strong>Google Meet</strong>
+                <p>下一步接 Google Calendar API</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
